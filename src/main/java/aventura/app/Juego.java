@@ -12,9 +12,9 @@ public class Juego {
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
-    private static String descripcionJuego ="Despiertas con un dolor de cabeza del copón, notas el calor de una hoguera por detrás. " +
+    private static String descripcionJuego = "Despiertas con un dolor de cabeza del copón, notas el calor de una hoguera por detrás. " +
             "¡Parece que estás soñando!, no entiendes nada, solo quieres volver a casa y no sabes cómo. " +
-            "¿Cómo has llegado ahí? ¿No estabas con tus amigos hace nada?" ;
+            "¿Cómo has llegado ahí? ¿No estabas con tus amigos hace nada?";
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
@@ -53,7 +53,7 @@ public class Juego {
         System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
         System.out.println("------------------------------------------");
         int sala = 0;
-
+        int capacidadInventario = inventario.length;
 
         // TODO 1a: Muestra la descripción general del juego
 
@@ -63,7 +63,6 @@ public class Juego {
         // Pista: System.out.println(habitaciones[...]);
         System.out.println();
         System.out.println(epocas[sala]);
-
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
         while (jugando) {
@@ -101,7 +100,21 @@ public class Juego {
 
                 case "I":
                 case "i":
-                    System.out.println("i");
+
+                    boolean inventarioVacio = true;
+
+                    for (int i = 0; i < inventario.length; i++) {
+                        if (inventario[i] == null) {
+                            continue;
+                        } else {
+                            inventarioVacio = false;
+                            System.out.println(inventario[i]);
+                        }
+                    }
+
+                    if (inventarioVacio) {
+                        System.out.println("El inventario está vacío");
+                    }
                     break;
 
                 case "C":
@@ -123,6 +136,9 @@ public class Juego {
                 case "s":
                     System.out.println("s");
                     break;
+            }
+            if (!comando.equals("a") && !comando.equals("A") && !comando.equals("m") && !comando.equals("M") && !comando.equals("i") && !comando.equals("I") && !comando.equals("l") && !comando.equals("L") && !comando.equals("r") && !comando.equals("R") && !comando.equals("s") && !comando.equals("S") && !comando.equals("c") && !comando.equals("C")) {
+                System.out.println("Si necesitas ayuda pulsa A");
             }
         }
 
