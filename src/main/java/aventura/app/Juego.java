@@ -128,7 +128,62 @@ public class Juego {
 
                 case "C":
                 case "c":
-                    System.out.println("c");
+                    boolean existenObjetos = false;
+                    for (int i = 0; i < objetosMapa[sala].length; i++) {
+                        if (objetosMapa[sala][i] != null) {
+                            existenObjetos = true;
+                        }
+                    }
+
+                    if (existenObjetos) {
+
+                        if (capacidadInventario == 0) {
+                            System.out.println("El inventario esta lleno");
+                            break;
+                        }
+
+                        System.out.println("Que objeto deseas coger?");
+
+                        System.out.println("==============================================");
+
+                        for (int i = 0; i < objetosMapa[sala].length; i++) {
+                            if (objetosMapa[sala][i] != null){
+                                System.out.println(objetosMapa[sala][i]);
+                            }
+                        }
+
+                        System.out.println("==============================================");
+
+                        String objeto = scanner.nextLine();
+                        boolean hayObjetoAqui = false;
+
+                        for (int i = 0; i < objetosMapa[sala].length; i++) {
+
+                            if (objeto.equalsIgnoreCase(objetosMapa[sala][i])) {
+
+                                hayObjetoAqui = true;
+
+                                for (int j = 0; j < inventario.length; j++) {
+
+                                    if (inventario[j] == null) {
+                                        inventario[j] = objeto;
+                                        System.out.println("Se ha añadido a tu inventario");
+                                        capacidadInventario--;
+                                        objetosMapa[sala][i] = null;
+                                        break;
+                                    }
+
+                                }
+                            }
+                        }
+
+                        if (!hayObjetoAqui) {
+                            System.out.println("Eso no esta en esta aquí");
+                        }
+
+                    } else {
+                        System.out.println("No hay objetos que coger");
+                    }
                     break;
 
                 case "R":
