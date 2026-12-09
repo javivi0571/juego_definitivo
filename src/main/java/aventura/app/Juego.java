@@ -64,6 +64,7 @@ public class Juego {
         System.out.println();
         System.out.println(epocas[sala]);
 
+
         // TODO 2: Iniciar el bucle principal del juego (game loop)
         while (jugando) {
 
@@ -95,7 +96,15 @@ public class Juego {
 
                 case "M":
                 case "m":
-                    System.out.println("m");
+                    System.out.println("Aquí puedes ver:");
+                    System.out.println("===============================================================================");
+
+                    for (int i = 0; i < objetosMapa[sala].length; i++) {
+                        System.out.print(objetosMapa[sala][i] + "   ");
+                    }
+                    System.out.println();
+                    System.out.println("===============================================================================");
+
                     break;
 
                 case "I":
