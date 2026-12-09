@@ -188,12 +188,25 @@ public class Juego {
 
                 case "R":
                 case "r":
-                    System.out.println("r");
+                    if (sala < epocas.length - 1) {
+                        sala++;
+                        System.out.println(epocas[sala]);
+                    } else {
+                        System.out.println("Escuchas el murmullo de la gente y vuelve el sonido amortiguado de la música. Despiertas de rodillas en el suelo sucio de un baño, abrazado al váter y vomitando.");
+                        System.out.println("A veces es mejor vivir en un juego, allí si puedes volver atrás.");
+                        System.out.println("¡Has completado la misión!");
+                        jugando = false;
+                    }
                     break;
 
                 case "L":
                 case "l":
-                    System.out.println("l");
+                    if (sala > 0) {
+                        sala--;
+                        System.out.println(epocas[sala]);
+                    } else {
+                        System.out.println("No puedes retroceder más");
+                    }
                     break;
 
                 case "S":
