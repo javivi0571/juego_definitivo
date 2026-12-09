@@ -211,7 +211,7 @@ public class Juego {
 
                 case "S":
                 case "s":
-                    System.out.println("s");
+                    jugando = false;
                     break;
             }
             if (!comando.equals("a") && !comando.equals("A") && !comando.equals("m") && !comando.equals("M") && !comando.equals("i") && !comando.equals("I") && !comando.equals("l") && !comando.equals("L") && !comando.equals("r") && !comando.equals("R") && !comando.equals("s") && !comando.equals("S") && !comando.equals("c") && !comando.equals("C")) {
