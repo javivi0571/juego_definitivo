@@ -18,10 +18,12 @@ public class Juego {
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
-    private static String[] habitaciones = {
-            "Estás en tu aula, el aula 103. Hay una puerta a la DERECHA.",  // Posición 0
-            "Estás en el pasillo principal. Hay puertas a la DERECHA y a la IZQUIDA.", // Posición 1
-            "Estás en el aula 105. Hay una puerta a la IZQUIERDA y has visto una 'llave' en una mesa.", // Posición 2
+    private static String[] epocas = {
+            "PREHISTORIA: Estás en una cueva húmeda, llena de humo y con algunas pinturas rupestres.",  // Posición 0 Prehistoria
+            "ANTIGUO EGIPTO: Estás dentro de una cámara de piedra con antorchas y jeroglíficos por todas las paredes.", // Posición 1 Egipto
+            "EDAD MEDIA: Estás en el salón de un castillo en ruinas tras la muerte del Rey Bermudo IV.", // Posición 2 Edad Media
+            "WHITEROOM: Todo el ruido desaparece. Estás en una habitación completamente blanca y vacía. Parece haber algo extraño en la pared.", // Posición 3 Sala blanca
+
             // Borra las habitaciones y escribe las tuyas
     };
 
