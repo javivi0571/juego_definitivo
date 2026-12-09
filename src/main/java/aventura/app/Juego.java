@@ -52,18 +52,24 @@ public class Juego {
 
         System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
         System.out.println("------------------------------------------");
+        int sala = 0;
+
 
         // TODO 1a: Muestra la descripción general del juego
 
+        System.out.println(descripcionJuego);
+
         // TODO 1b: Muestra la descripción de la primera habitación
         // Pista: System.out.println(habitaciones[...]);
+        System.out.println();
+        System.out.println(epocas[sala]);
 
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
         while (jugando) {
 
             // TODO 3: Leer el comando del usuario por teclado
-            System.out.print("\n> ");
+            String comando = scanner.nextLine();
             //String comando = ...;
 
             /*
@@ -73,7 +79,51 @@ public class Juego {
              "ir derecha", "ir izquierda", "coger [objeto]" y "salir".
              */
 
+            switch (comando) {
+                case "A":
+                case "a":
+                    System.out.println("COMANDOS PARA EJECUTAR");
+                    System.out.println("==============================================");
+                    System.out.println("M: Mirar la zona");
+                    System.out.println("I: Mostrar Inventario");
+                    System.out.println("C: Coger Objeto");
+                    System.out.println("R: Siguiente época");
+                    System.out.println("L: Época anterior");
+                    System.out.println("S: Salir del juego");
+                    System.out.println("==============================================");
 
+                    break;
+
+                case "M":
+                case "m":
+                    System.out.println("m");
+                    break;
+
+                case "I":
+                case "i":
+                    System.out.println("i");
+                    break;
+
+                case "C":
+                case "c":
+                    System.out.println("c");
+                    break;
+
+                case "R":
+                case "r":
+                    System.out.println("r");
+                    break;
+
+                case "L":
+                case "l":
+                    System.out.println("l");
+                    break;
+
+                case "S":
+                case "s":
+                    System.out.println("s");
+                    break;
+            }
         }
 
         System.out.println("¡Gracias por jugar!");
