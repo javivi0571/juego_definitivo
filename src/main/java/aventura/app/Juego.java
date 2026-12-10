@@ -1,5 +1,6 @@
 package aventura.app;
 
+import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -31,7 +32,7 @@ public class Juego {
     // TODO: (Skin) Rellenad esto con vuestros objetos
     private static String[][] objetosMapa = {
             {"Troglodita", "Carne", "Fogata", "Portal 1"},           // Objetos en Habitación 0 Prehistoria
-            {"Momia", "Sarcófago", "Escarabajo_Dorado", "Portal 1", "Portal 2"},           // Objetos en Habitación 1 Egipto
+            {"Momia", "Sarcófago", "Escarabajo Dorado", "Portal 1", "Portal 2"},           // Objetos en Habitación 1 Egipto
             {"Cofre", "Reloj", "Engranaje", "Portal 2", "Portal 3"},      // Objetos en Habitación 2 Edad Media
             {"Hueco de 3 piezas", "Portal 3", "Botón EXIT"},      // Objetos en Habitación 3 Sala blanca
     };
@@ -52,7 +53,6 @@ public class Juego {
 
         System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
         System.out.println("------------------------------------------");
-        int sala = 0;
         int capacidadInventario = inventario.length;
 
         // TODO 1a: Muestra la descripción general del juego
@@ -62,7 +62,7 @@ public class Juego {
         // TODO 1b: Muestra la descripción de la primera habitación
         // Pista: System.out.println(habitaciones[...]);
         System.out.println();
-        System.out.println(epocas[sala]);
+        System.out.println(epocas[habitacionActual]);
 
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
@@ -99,8 +99,11 @@ public class Juego {
                     System.out.println("Aquí puedes ver:");
                     System.out.println("===============================================================================");
 
-                    for (int i = 0; i < objetosMapa[sala].length; i++) {
-                        System.out.print(objetosMapa[sala][i] + "   ");
+                    for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+
+                        if (objetosMapa[habitacionActual][i] != null){
+                            System.out.print(objetosMapa[habitacionActual][i] + "   ");
+                        }
                     }
                     System.out.println();
                     System.out.println("===============================================================================");
@@ -113,9 +116,7 @@ public class Juego {
                     boolean inventarioVacio = true;
 
                     for (int i = 0; i < inventario.length; i++) {
-                        if (inventario[i] == null) {
-                            continue;
-                        } else {
+                        if (inventario[i] != null) {
                             inventarioVacio = false;
                             System.out.println(inventario[i]);
                         }
@@ -129,8 +130,8 @@ public class Juego {
                 case "C":
                 case "c":
                     boolean existenObjetos = false;
-                    for (int i = 0; i < objetosMapa[sala].length; i++) {
-                        if (objetosMapa[sala][i] != null) {
+                    for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+                        if (objetosMapa[habitacionActual][i] != null) {
                             existenObjetos = true;
                         }
                     }
@@ -146,9 +147,9 @@ public class Juego {
 
                         System.out.println("==============================================");
 
-                        for (int i = 0; i < objetosMapa[sala].length; i++) {
-                            if (objetosMapa[sala][i] != null){
-                                System.out.println(objetosMapa[sala][i]);
+                        for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+                            if (objetosMapa[habitacionActual][i] != null){
+                                System.out.println(objetosMapa[habitacionActual][i]);
                             }
                         }
 
@@ -157,9 +158,9 @@ public class Juego {
                         String objeto = scanner.nextLine();
                         boolean hayObjetoAqui = false;
 
-                        for (int i = 0; i < objetosMapa[sala].length; i++) {
+                        for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
 
-                            if (objeto.equalsIgnoreCase(objetosMapa[sala][i])) {
+                            if (objeto.equalsIgnoreCase(objetosMapa[habitacionActual][i])) {
 
                                 hayObjetoAqui = true;
 
@@ -169,7 +170,7 @@ public class Juego {
                                         inventario[j] = objeto;
                                         System.out.println("Se ha añadido a tu inventario");
                                         capacidadInventario--;
-                                        objetosMapa[sala][i] = null;
+                                        objetosMapa[habitacionActual][i] = null;
                                         break;
                                     }
 
@@ -188,9 +189,9 @@ public class Juego {
 
                 case "R":
                 case "r":
-                    if (sala < epocas.length - 1) {
-                        sala++;
-                        System.out.println(epocas[sala]);
+                    if (habitacionActual < epocas.length - 1) {
+                        habitacionActual++;
+                        System.out.println(epocas[habitacionActual]);
                     } else {
                         System.out.println("Escuchas el murmullo de la gente y vuelve el sonido amortiguado de la música. Despiertas de rodillas en el suelo sucio de un baño, abrazado al váter y vomitando.");
                         System.out.println("A veces es mejor vivir en un juego, allí si puedes volver atrás.");
@@ -201,9 +202,9 @@ public class Juego {
 
                 case "L":
                 case "l":
-                    if (sala > 0) {
-                        sala--;
-                        System.out.println(epocas[sala]);
+                    if (habitacionActual > 0) {
+                        habitacionActual--;
+                        System.out.println(epocas[habitacionActual]);
                     } else {
                         System.out.println("No puedes retroceder más");
                     }
@@ -211,7 +212,16 @@ public class Juego {
 
                 case "S":
                 case "s":
-                    jugando = false;
+                    char confirmar;
+                    do{
+                        System.out.println("¿Está seguro que desea salir? [y/n]");
+                        confirmar = scanner.nextLine().toLowerCase().charAt(0);
+                    }while (confirmar != 'y' && confirmar != 'n');
+                    if (confirmar == 'y'){
+                        jugando = false;
+                    } else {
+                        System.out.println("Sigamos jugando");
+                    }
                     break;
             }
             if (!comando.equals("a") && !comando.equals("A") && !comando.equals("m") && !comando.equals("M") && !comando.equals("i") && !comando.equals("I") && !comando.equals("l") && !comando.equals("L") && !comando.equals("r") && !comando.equals("R") && !comando.equals("s") && !comando.equals("S") && !comando.equals("c") && !comando.equals("C")) {
